@@ -1,7 +1,7 @@
 
 package com.eydimar.eydicot.servlet;
 
-import com.eydimar.eydicot.database.DatabaseConnection;
+import com.eydimar.eydicot.database.DatabaseConnectionPool;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
@@ -35,7 +35,7 @@ public class EydicotServlet extends BaseServlet {
         
        
         jsonresponse.put("status", "ok");
-        DatabaseConnection dbc = new DatabaseConnection();
+        DatabaseConnectionPool dbc = new DatabaseConnectionPool();
         //dbc.connectToDatabase();
         writeResponseJson(resp,jsonresponse.toString());
     }
