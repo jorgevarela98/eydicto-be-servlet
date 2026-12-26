@@ -29,15 +29,10 @@ public class EydicotServlet extends BaseServlet {
         
         this.processRequest(req,resp);
        // HttpSession newSession = req.getSession(true);        
-        ServletRequest request = (ServletRequest) req;
         
-        request.getParameter("");
-        
-       
-        jsonresponse.put("status", "ok");
-        DatabaseConnectionPool dbc = new DatabaseConnectionPool();
+
+       // DatabaseConnectionPool dbc = new DatabaseConnectionPool();
         //dbc.connectToDatabase();
-        writeResponseJson(resp,jsonresponse.toString());
     }
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -59,13 +54,13 @@ public class EydicotServlet extends BaseServlet {
             case "/client" ->{
                 if ("POST".equalsIgnoreCase(method)) 
                     handleCreateClient(servletRequest,servletResponse);
-                else if("GET".equalsIgnoreCase(path)) handlegetClientDetail(servletRequest,servletResponse);
+                else if("GET".equalsIgnoreCase(method)) handlegetClientDetail(servletRequest,servletResponse);
                 break;
             }
             case "/chairs" ->{
                 
                 if("POST".equalsIgnoreCase(method))handleCreateChairEntry(servletRequest,servletResponse);
-                else if("GET".equalsIgnoreCase(path))handlegetChairDetail(servletRequest,servletResponse);
+                else if("GET".equalsIgnoreCase(method))handlegetChairDetail(servletRequest,servletResponse);
                 break;
             }
         }
@@ -73,7 +68,22 @@ public class EydicotServlet extends BaseServlet {
     
     private void handlegetClientDetail(HttpServletRequest servletRequest, HttpServletResponse servletResponse){
         try{
-            writeResponseJson(servletResponse,"{\"status\":\"ok\"}");
+            System.out.println("Get Clients");
+            ServletRequest request = (ServletRequest) servletRequest;
+            Map<String, String[]>reqParams = request.getParameterMap();
+            if(!reqParams.isEmpty()){
+                //rid
+                
+                //offset
+                //limit
+            }else{
+                
+            }
+            reqParams.get("rid");
+            String rid = request.getParameter("rid");
+            JSONObject response = new JSONObject();
+            response.put("rid",  reqParams.isEmpty());
+            writeResponseJson(servletResponse,response.toString());
         }catch(Exception ex){
             System.out.println(String.format("Error: %s",ex.getMessage()));
         }
