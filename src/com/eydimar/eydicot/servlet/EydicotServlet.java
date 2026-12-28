@@ -2,6 +2,7 @@
 package com.eydimar.eydicot.servlet;
 
 import com.eydimar.eydicot.database.DatabaseConnectionPool;
+import com.eydimar.eydicot.handler.ClientHandler;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,7 +23,9 @@ import org.json.JSONObject;
 
 
 public class EydicotServlet extends BaseServlet {
-
+    
+    private final ClientHandler clientHandler = new ClientHandler();
+    
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         JSONObject jsonresponse = new JSONObject();
@@ -40,28 +43,22 @@ public class EydicotServlet extends BaseServlet {
         this.processRequest(req,resp);
         
         //writeResponseJson(resp,"{\"status\":\"ok\"}");
-        /*switch(path){
-            case "/client" -> handleCreateClient();
-            case "/chairs" -> handleCreateChairEntry();
-        }*/
+       
     }
     
-    private void processRequest(HttpServletRequest servletRequest, HttpServletResponse servletResponse){
+    private void processRequest(HttpServletRequest servletRequest, HttpServletResponse servletResponse) throws ServletException, IOException{
         String method = servletRequest.getMethod();
-        System.out.println(method);
         String path = servletRequest.getPathInfo();
+        
+        if(path == null || "/".equalsIgnoreCase(path)){
+            servletResponse.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
+        
         switch(path){
-            case "/client" ->{
-                if ("POST".equalsIgnoreCase(method)) 
-                    handleCreateClient(servletRequest,servletResponse);
-                else if("GET".equalsIgnoreCase(method)) handlegetClientDetail(servletRequest,servletResponse);
-                break;
-            }
+            case "/client" ->clientHandler.handleRequest(servletRequest, servletResponse, path);
             case "/chairs" ->{
-                
-                if("POST".equalsIgnoreCase(method))handleCreateChairEntry(servletRequest,servletResponse);
-                else if("GET".equalsIgnoreCase(method))handlegetChairDetail(servletRequest,servletResponse);
-                break;
+
             }
         }
     }
@@ -76,8 +73,6 @@ public class EydicotServlet extends BaseServlet {
                 
                 //offset
                 //limit
-            }else{
-                
             }
             reqParams.get("rid");
             String rid = request.getParameter("rid");
